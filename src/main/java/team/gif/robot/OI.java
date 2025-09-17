@@ -1,7 +1,11 @@
 package team.gif.robot;
 
+import edu.wpi.first.wpilibj.Timer;
+import edu.wpi.first.wpilibj2.command.PrintCommand;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
+import team.gif.robot.commands.PressA;
+
 public class OI {
     /*
      * Instantiate all joysticks/controllers and their buttons here
@@ -86,7 +90,8 @@ public class OI {
          *   aX.onTrue(new PrintCommand("aX"));
          */
 
-
+        dA.onTrue(new PressA()); //own command
+        dA.onTrue(new PrintCommand("Driver Button A is pressed: " + Timer.getFPGATimestamp())); //using a print command
 
     }
 }
