@@ -62,6 +62,7 @@ public class Robot extends TimedRobot {
     // block in order for anything in the Command-based framework to work.
     CommandScheduler.getInstance().run();
     System.out.println("The state of the limit switch is: " + limitSwitch.getState());
+    System.out.println("Pigeon Heading: " + pigeon.getCompassHeading());
     ui.update();
 
   }
