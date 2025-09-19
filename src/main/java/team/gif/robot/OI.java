@@ -5,6 +5,8 @@ import edu.wpi.first.wpilibj2.command.PrintCommand;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
 import team.gif.robot.commands.PressA;
+import team.gif.robot.commands.TalonSRXForward;
+import team.gif.robot.commands.TalonSRXReverse;
 
 public class OI {
     /*
@@ -91,7 +93,7 @@ public class OI {
          */
 
         dA.onTrue(new PressA()); //own command
-        dA.onTrue(new PrintCommand("Driver Button A is pressed: " + Timer.getFPGATimestamp())); //using a print command
-
+        dB.whileTrue(new TalonSRXReverse());
+        dX.whileTrue(new TalonSRXForward());
     }
 }
