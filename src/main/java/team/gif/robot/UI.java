@@ -30,6 +30,7 @@ public class UI {
         tab
                 .addBoolean("Limit Switch", () -> Robot.limitSwitch.getState())
                 .withWidget(BuiltInWidgets.kBooleanBox);
+        Robot.pigeon.addToShuffleboard("Build-a-Bot 2025", "Heading");
 
     }
 
