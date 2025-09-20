@@ -76,7 +76,13 @@ public class Robot extends TimedRobot {
     // and running subsystem periodic() methods.  This must be called from the robot's periodic
     // block in order for anything in the Command-based framework to work.
     CommandScheduler.getInstance().run();
+      /**
+       * Prints the limit switch state every scheduler run.
+       */
     System.out.println("The state of the limit switch is: " + limitSwitch.getState());
+      /**
+       * Prints the pigeon heading to the console every scheduler run.
+       */
     System.out.println("Pigeon Heading: " + pigeon.getCompassHeading());
     ui.update();
 

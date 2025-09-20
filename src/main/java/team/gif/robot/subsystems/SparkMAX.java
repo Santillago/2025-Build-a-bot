@@ -23,6 +23,10 @@ public class SparkMAX extends SubsystemBase {
         neoMotor.configure(neoMotorConfig, SparkBase.ResetMode.kResetSafeParameters, SparkBase.PersistMode.kPersistParameters);
     }
 
+    /**
+     * Sets the voltage of the neo motor using voltage control.
+     * @param voltage is a double for volts
+     */
     public void setVoltage(double voltage) {
         neoMotor.setVoltage(voltage);
     }

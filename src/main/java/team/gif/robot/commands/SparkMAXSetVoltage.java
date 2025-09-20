@@ -18,6 +18,11 @@ public class SparkMAXSetVoltage extends Command {
     // Called every time the scheduler runs (~20ms) while the command is scheduled
     @Override
     public void execute() {
+        /**
+         * Sets the voltage of the neo motor
+         * to the constant NEO_MOTOR_VOLTAGE,
+         * stored in the constants file
+         */
         Robot.sparkMAX.setVoltage(Constants.NEO_MOTOR_VOLTAGE);
     }
 

@@ -16,6 +16,9 @@ public class LimitSwitch extends SubsystemBase {
         limitSwitch = new DigitalInput(RobotMap.LIMIT_SWITCH_ID);
     }
 
+    /**
+     * @return the state of the limit switch as a boolean
+     */
     public boolean getState(){
         return limitSwitch.get();
     }

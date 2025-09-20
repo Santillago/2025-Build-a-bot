@@ -19,7 +19,16 @@ public class TalonSRXJoystickControl extends Command {
     // Called every time the scheduler runs (~20ms) while the command is scheduled
     @Override
     public void execute() {
-        double percent = Robot.oi.driver.getLeftY();
+        /**
+         * Percent is a variable for the y-axis value of
+         * the left joystick.
+         * Inverted because back is positive
+         */
+        double percent = -Robot.oi.driver.getLeftY();
+        /**
+         * Sets the percent speed of the cim motor using
+         * the value of the percent variable
+         */
         Robot.talonSRX.setPercentSpeed(percent);
     }
 
