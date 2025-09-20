@@ -9,6 +9,7 @@ import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.CommandScheduler;
 import team.gif.robot.commands.TalonSRXJoystickControl;
 import team.gif.robot.subsystems.LimitSwitch;
+import team.gif.robot.subsystems.Pneumatics;
 import team.gif.robot.subsystems.SparkMAX;
 import team.gif.robot.subsystems.TalonSRX;
 import team.gif.robot.subsystems.drivers.Pigeon;
@@ -28,6 +29,8 @@ public class Robot extends TimedRobot {
   public static TalonSRX talonSRX;
 
   public static SparkMAX sparkMAX;
+
+  public static Pneumatics pneumatics;
 
   public static OI oi;
 
@@ -55,6 +58,8 @@ public class Robot extends TimedRobot {
     sparkMAX = new SparkMAX();
 
     pigeon = new Pigeon(RobotMap.PIGEON_ID);
+
+    pneumatics = new Pneumatics();
 
     //These should be at or near the bottom
     oi = new OI();
