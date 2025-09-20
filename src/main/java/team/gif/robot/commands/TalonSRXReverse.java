@@ -18,7 +18,16 @@ public class TalonSRXReverse extends Command {
     // Called every time the scheduler runs (~20ms) while the command is scheduled
     @Override
     public void execute() {
-        Robot.talonSRX.setPercentSpeed(-Constants.CIM_MOTOR_PERCENT_SPEED);
+        /**
+         * If the limit switch getState method returns true, the power applied to the CIM motor
+         * is cut in half.
+         * If not, the CIM motor runs as usual.
+         */
+        if(Robot.limitSwitch.getState()){
+            Robot.talonSRX.setPercentSpeed(-Constants.CIM_MOTOR_PERCENT_SPEED/2);
+        }
+        else
+            Robot.talonSRX.setPercentSpeed(-Constants.CIM_MOTOR_PERCENT_SPEED);
     }
 
     // Return true when the command should end, false if it should continue. Runs every ~20ms.

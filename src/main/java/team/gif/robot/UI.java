@@ -1,6 +1,10 @@
 package team.gif.robot;
 
+import edu.wpi.first.wpilibj.shuffleboard.BuiltInWidgets;
+import edu.wpi.first.wpilibj.shuffleboard.Shuffleboard;
+import edu.wpi.first.wpilibj.shuffleboard.ShuffleboardTab;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
+import team.gif.robot.subsystems.LimitSwitch;
 
 public class UI {
     /**
@@ -12,8 +16,21 @@ public class UI {
      *  After dashboard loads for the first time, manually move items from network table onto respective dashboard tab
      *  and save file as "YYYY elastic-layout.json"
      */
+
     public UI() {
-        
+        /**
+         * Creates a shuffleboard tab object for a tab named "Build-a-Bot 2025"
+         */
+        ShuffleboardTab tab = Shuffleboard.getTab("Build-a-Bot 2025");
+
+        /**
+         * Displays the return value of the method getState() in the limitSwitch file
+         * Displays as a BooleanBox in Shuffleboard.
+         */
+        tab
+                .addBoolean("Limit Switch", () -> Robot.limitSwitch.getState())
+                .withWidget(BuiltInWidgets.kBooleanBox);
+
     }
 
     /**
