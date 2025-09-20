@@ -5,6 +5,7 @@ import edu.wpi.first.wpilibj2.command.PrintCommand;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
 import team.gif.robot.commands.PressA;
+import team.gif.robot.commands.SparkMAXSetVelocity;
 import team.gif.robot.commands.SparkMAXSetVoltage;
 import team.gif.robot.commands.TalonSRXForward;
 import team.gif.robot.commands.TalonSRXReverse;
@@ -93,7 +94,8 @@ public class OI {
          *   aX.onTrue(new PrintCommand("aX"));
          */
 
-        dA.onTrue(new PressA()); //own command
+//        dA.onTrue(new PressA()); //own command
+        dA.whileTrue(new SparkMAXSetVelocity());
         dB.whileTrue(new TalonSRXReverse());
         dX.whileTrue(new TalonSRXForward());
         dY.whileTrue(new SparkMAXSetVoltage());

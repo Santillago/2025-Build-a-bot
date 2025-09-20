@@ -4,23 +4,36 @@
 
 package team.gif.robot.subsystems;
 
+import com.revrobotics.RelativeEncoder;
 import com.revrobotics.spark.SparkBase;
+import com.revrobotics.spark.SparkClosedLoopController;
 import com.revrobotics.spark.SparkLowLevel;
 import com.revrobotics.spark.SparkMax;
 import com.revrobotics.spark.config.SparkBaseConfig;
 import com.revrobotics.spark.config.SparkMaxConfig;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
+import team.gif.robot.Constants;
 import team.gif.robot.RobotMap;
 
 public class SparkMAX extends SubsystemBase {
     private SparkMax neoMotor;
     private SparkMaxConfig neoMotorConfig;
+    public SparkClosedLoopController sparkPID;
+    public RelativeEncoder neoEncoder;
 
     public SparkMAX() {
         neoMotor = new SparkMax(RobotMap.SPARKMAX_ID, SparkLowLevel.MotorType.kBrushless);
         neoMotorConfig = new SparkMaxConfig();
         neoMotorConfig.idleMode(SparkBaseConfig.IdleMode.kBrake);
+        /**
+         * Configure factory defaults
+         */
         neoMotor.configure(neoMotorConfig, SparkBase.ResetMode.kResetSafeParameters, SparkBase.PersistMode.kPersistParameters);
+
+        /**
+         * Set PID constants for the spark PID control
+         */
+        neoMotorConfig.closedLoop.pid(Constants.NEO_MOTOR_kP, Constants.NEO_MOTOR_kI, 0.0);
     }
 
     /**
@@ -31,4 +44,18 @@ public class SparkMAX extends SubsystemBase {
         neoMotor.setVoltage(voltage);
     }
 
+    /**
+     * Sets the RPM of the neo motor using velocity control
+     * @param RPM is a double for the RPM
+     */
+    public void setRPM(double RPM) {
+        sparkPID.setReference(Constants.NEO_MOTOR_RPM, SparkBase.ControlType.kVelocity);
+    }
+
+    /**
+     * @return a double of the RPM as read by the built-in neo motor encoder
+     */
+    public double getRPM(){
+        return neoEncoder.getVelocity();
+    }
 }
