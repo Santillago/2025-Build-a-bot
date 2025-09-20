@@ -7,10 +7,9 @@ package team.gif.robot;
 import edu.wpi.first.wpilibj.TimedRobot;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.CommandScheduler;
-import team.gif.lib.logging.EventFileLogger;
-import team.gif.lib.logging.TelemetryFileLogger;
 import team.gif.robot.commands.TalonSRXJoystickControl;
 import team.gif.robot.subsystems.LimitSwitch;
+import team.gif.robot.subsystems.SparkMAX;
 import team.gif.robot.subsystems.TalonSRX;
 import team.gif.robot.subsystems.drivers.Pigeon;
 
@@ -27,6 +26,8 @@ public class Robot extends TimedRobot {
   public static LimitSwitch limitSwitch;
 
   public static TalonSRX talonSRX;
+
+  public static SparkMAX sparkMAX;
 
   public static OI oi;
 
@@ -51,7 +52,9 @@ public class Robot extends TimedRobot {
     talonSRX = new TalonSRX();
     talonSRX.setDefaultCommand(new TalonSRXJoystickControl());
 
-    //pigeon = new Pigeon(RobotMap.PIGEON_ID);
+    sparkMAX = new SparkMAX();
+
+    pigeon = new Pigeon(RobotMap.PIGEON_ID);
 
     //These should be at or near the bottom
     oi = new OI();
@@ -73,8 +76,8 @@ public class Robot extends TimedRobot {
     // and running subsystem periodic() methods.  This must be called from the robot's periodic
     // block in order for anything in the Command-based framework to work.
     CommandScheduler.getInstance().run();
-    //System.out.println("The state of the limit switch is: " + limitSwitch.getState());
-    //System.out.println("Pigeon Heading: " + pigeon.getCompassHeading());
+    System.out.println("The state of the limit switch is: " + limitSwitch.getState());
+    System.out.println("Pigeon Heading: " + pigeon.getCompassHeading());
     ui.update();
 
   }

@@ -14,4 +14,5 @@ package team.gif.robot;
  */
 public final class Constants {
     public static final double CIM_MOTOR_PERCENT_SPEED = 0.2;
+    public static final double NEO_MOTOR_VOLTAGE = 2.5;
 }
