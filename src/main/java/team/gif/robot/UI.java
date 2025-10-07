@@ -30,7 +30,13 @@ public class UI {
         tab
                 .addBoolean("Limit Switch", () -> Robot.limitSwitch.getState())
                 .withWidget(BuiltInWidgets.kBooleanBox);
+        /**
+         * Displays the pigeon heading in the Shuffleboard using the existing addToShuffleboard method
+         */
         Robot.pigeon.addToShuffleboard("Build-a-Bot 2025", "Heading");
+        /**
+         * Display NEO RPM for debugging (should be 60)
+         */
         tab.addDouble("NEO RPM", Robot.sparkMAX::getRPM);
 
     }

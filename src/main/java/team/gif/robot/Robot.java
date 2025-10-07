@@ -5,6 +5,7 @@
 package team.gif.robot;
 
 import edu.wpi.first.wpilibj.TimedRobot;
+import edu.wpi.first.wpilibj.Timer;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.CommandScheduler;
 import team.gif.robot.commands.TalonSRXJoystickControl;
@@ -23,6 +24,7 @@ import team.gif.robot.subsystems.drivers.Pigeon;
 public class Robot extends TimedRobot {
   private static Command autonomousCommand;
   private RobotContainer robotContainer;
+  private double last;
 
   public static LimitSwitch limitSwitch;
 
@@ -53,6 +55,7 @@ public class Robot extends TimedRobot {
     limitSwitch = new LimitSwitch();
 
     talonSRX = new TalonSRX();
+
     talonSRX.setDefaultCommand(new TalonSRXJoystickControl());
 
     sparkMAX = new SparkMAX();
@@ -81,14 +84,25 @@ public class Robot extends TimedRobot {
     // and running subsystem periodic() methods.  This must be called from the robot's periodic
     // block in order for anything in the Command-based framework to work.
     CommandScheduler.getInstance().run();
+
+    double time = Timer.getFPGATimestamp();
+
       /**
-       * Prints the limit switch state every scheduler run.
+       * If statement to print every second
+       * instead of every cycle.
        */
-    System.out.println("The state of the limit switch is: " + limitSwitch.getState());
-      /**
-       * Prints the pigeon heading to the console every scheduler run.
-       */
-    System.out.println("Pigeon Heading: " + pigeon.getCompassHeading());
+    if(time-last>=1){
+        /**
+         * Prints the limit switch state every second.
+         */
+        System.out.println("The state of the limit switch is: " + limitSwitch.getState());
+        /**
+         * Prints the pigeon heading to the console every second.
+         */
+        System.out.println("Pigeon Heading: " + pigeon.getCompassHeading());
+        last = time;
+    }
+
     ui.update();
 
   }

@@ -24,6 +24,7 @@ public class SparkMAX extends SubsystemBase {
     public SparkMAX() {
         neoMotor = new SparkMax(RobotMap.SPARKMAX_ID, SparkLowLevel.MotorType.kBrushless);
         neoMotorConfig = new SparkMaxConfig();
+        neoEncoder = neoMotor.getEncoder();
         neoMotorConfig.idleMode(SparkBaseConfig.IdleMode.kBrake);
         /**
          * Configure factory defaults
