@@ -12,6 +12,7 @@ import team.gif.lib.logging.TelemetryFileLogger;
 import team.gif.robot.commands.TalonSRXJoystickControl;
 import team.gif.robot.subsystems.LimitSwitch;
 import team.gif.robot.subsystems.TalonSRX;
+import team.gif.robot.subsystems.drivers.Limelight;
 import team.gif.robot.subsystems.drivers.Pigeon;
 
 /**
@@ -34,6 +35,8 @@ public class Robot extends TimedRobot {
 
   public static UI ui;
 
+  public static Limelight limelight;
+
   public static final boolean enableSwerveDebug = false;
 
   /**
@@ -52,6 +55,8 @@ public class Robot extends TimedRobot {
     talonSRX.setDefaultCommand(new TalonSRXJoystickControl());
 
     //pigeon = new Pigeon(RobotMap.PIGEON_ID);
+
+    limelight = new Limelight();
 
     //These should be at or near the bottom
     oi = new OI();

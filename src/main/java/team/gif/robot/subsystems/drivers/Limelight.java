@@ -128,6 +128,25 @@ public class Limelight {
     }
 
     /**
+     * Returns the number of targets
+     *
+     * @return Number of targets
+     */
+    public int targetNum(){
+        double[] targets = table.getEntry("tid").getDoubleArray(new double[0]);
+        return targets.length;
+    }
+
+    /**
+     * Returns the ID of the target AprilTag
+     *
+     * @return AprilTag ID
+     */
+    public int getTargetID() {
+        return (int)  (table.getEntry("tid").getDouble(0));
+    }
+
+    /**
      *
      * @return true if does not have target, false if it does
      * Needed for autonomous to continue when a target is not found

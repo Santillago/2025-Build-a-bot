@@ -1,5 +1,9 @@
 package team.gif.robot;
 
+import edu.wpi.first.networktables.NetworkTable;
+import edu.wpi.first.networktables.NetworkTableInstance;
+import edu.wpi.first.wpilibj.shuffleboard.Shuffleboard;
+import edu.wpi.first.wpilibj.shuffleboard.ShuffleboardTab;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 
 public class UI {
@@ -12,8 +16,18 @@ public class UI {
      *  After dashboard loads for the first time, manually move items from network table onto respective dashboard tab
      *  and save file as "YYYY elastic-layout.json"
      */
+
+
     public UI() {
-        
+        ShuffleboardTab tab = Shuffleboard.getTab("Build-a-Bot 2025");
+
+        tab.addInteger("Target ID", Robot.limelight::getTargetID);
+        /**
+         * Unsure about this
+         */
+        tab.addInteger("Target Num", Robot.limelight::targetNum);
+
+
     }
 
     /**
