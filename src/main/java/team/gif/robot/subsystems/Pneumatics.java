@@ -15,8 +15,8 @@ public class Pneumatics extends SubsystemBase {
         /**
          * Using CTREPCM because we have a PCM.
          */
-        doubleSolenoid = new DoubleSolenoid(PneumaticsModuleType.CTREPCM, 0, 1);
-        doubleSolenoid.set(DoubleSolenoid.Value.kOff);
+        doubleSolenoid = new DoubleSolenoid(PneumaticsModuleType.CTREPCM, 0, 0);
+        doubleSolenoid.set(DoubleSolenoid.Value.kReverse);
     }
 
     /**

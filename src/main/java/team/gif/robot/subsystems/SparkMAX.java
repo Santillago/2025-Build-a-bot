@@ -25,16 +25,17 @@ public class SparkMAX extends SubsystemBase {
         neoMotor = new SparkMax(RobotMap.SPARKMAX_ID, SparkLowLevel.MotorType.kBrushless);
         neoMotorConfig = new SparkMaxConfig();
         neoEncoder = neoMotor.getEncoder();
+        sparkPID = neoMotor.getClosedLoopController();
         neoMotorConfig.idleMode(SparkBaseConfig.IdleMode.kBrake);
+        /**
+         * Set PID constants for the spark PID control
+         */
+        neoMotorConfig.closedLoop.pid(Constants.NEO_MOTOR_kP, Constants.NEO_MOTOR_kI, 0.0);
         /**
          * Configure factory defaults
          */
         neoMotor.configure(neoMotorConfig, SparkBase.ResetMode.kResetSafeParameters, SparkBase.PersistMode.kPersistParameters);
 
-        /**
-         * Set PID constants for the spark PID control
-         */
-        neoMotorConfig.closedLoop.pid(Constants.NEO_MOTOR_kP, Constants.NEO_MOTOR_kI, 0.0);
     }
 
     /**
@@ -50,7 +51,7 @@ public class SparkMAX extends SubsystemBase {
      * @param RPM is a double for the RPM
      */
     public void setRPM(double RPM) {
-        sparkPID.setReference(Constants.NEO_MOTOR_RPM, SparkBase.ControlType.kVelocity);
+        sparkPID.setReference(RPM, SparkMax.ControlType.kVelocity);
     }
 
     /**
