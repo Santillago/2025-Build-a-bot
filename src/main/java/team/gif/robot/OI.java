@@ -1,15 +1,13 @@
 package team.gif.robot;
 
-import edu.wpi.first.wpilibj.Timer;
-import edu.wpi.first.wpilibj2.command.PrintCommand;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
-import team.gif.robot.commands.PressA;
 import team.gif.robot.commands.SparkMAXSetVelocity;
 import team.gif.robot.commands.SparkMAXSetVoltage;
 import team.gif.robot.commands.TalonSRXForward;
 import team.gif.robot.commands.TalonSRXReverse;
-import team.gif.robot.commands.ToggleDoubleSolenoid;
+import team.gif.robot.commands.ToggleDoubleSolenoidBackward;
+import team.gif.robot.commands.ToggleDoubleSolenoidForward;
 
 public class OI {
     /*
@@ -100,6 +98,7 @@ public class OI {
         dB.whileTrue(new TalonSRXReverse());
         dX.whileTrue(new TalonSRXForward());
         dY.whileTrue(new SparkMAXSetVoltage());
-        dLBump.onTrue(new ToggleDoubleSolenoid());
+        dLBump.onTrue(new ToggleDoubleSolenoidForward());
+        dRBump.onTrue(new ToggleDoubleSolenoidBackward());
     }
 }
