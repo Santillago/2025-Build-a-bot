@@ -5,6 +5,7 @@
 package team.gif.robot.subsystems;
 
 import com.revrobotics.RelativeEncoder;
+import com.revrobotics.spark.ClosedLoopSlot;
 import com.revrobotics.spark.SparkBase;
 import com.revrobotics.spark.SparkClosedLoopController;
 import com.revrobotics.spark.SparkLowLevel;
@@ -26,7 +27,7 @@ public class SparkMAX extends SubsystemBase {
         neoMotorConfig = new SparkMaxConfig();
         neoEncoder = neoMotor.getEncoder();
         sparkPID = neoMotor.getClosedLoopController();
-        neoMotorConfig.idleMode(SparkBaseConfig.IdleMode.kBrake);
+        neoMotorConfig.idleMode(SparkMaxConfig.IdleMode.kBrake);
         /**
          * Set PID constants for the spark PID control
          */
@@ -34,7 +35,7 @@ public class SparkMAX extends SubsystemBase {
         /**
          * Configure factory defaults
          */
-        neoMotor.configure(neoMotorConfig, SparkBase.ResetMode.kResetSafeParameters, SparkBase.PersistMode.kPersistParameters);
+        neoMotor.configure(neoMotorConfig, SparkMax.ResetMode.kResetSafeParameters, SparkMax.PersistMode.kPersistParameters);
 
     }
 
@@ -51,7 +52,7 @@ public class SparkMAX extends SubsystemBase {
      * @param RPM is a double for the RPM
      */
     public void setRPM(double RPM) {
-        sparkPID.setReference(RPM, SparkMax.ControlType.kVelocity);
+        sparkPID.setReference(RPM, SparkMax.ControlType.kVelocity, ClosedLoopSlot.kSlot0, 0.000);
     }
 
     /**
