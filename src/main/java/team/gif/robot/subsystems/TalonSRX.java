@@ -12,12 +12,12 @@ import team.gif.robot.RobotMap;
 
 public class TalonSRX extends SubsystemBase {
 
-    final WPI_TalonSRX cimMotor;
+    private WPI_TalonSRX talonSRX;
 
     public TalonSRX() {
-        cimMotor = new WPI_TalonSRX(RobotMap.TALON_ID);
-        cimMotor.configFactoryDefault();
-        cimMotor.setNeutralMode(NeutralMode.Brake);
+        talonSRX = new WPI_TalonSRX(RobotMap.TALON_ID);
+        talonSRX.configFactoryDefault();
+        talonSRX.setNeutralMode(NeutralMode.Brake);
     }
 
     /**
@@ -25,7 +25,7 @@ public class TalonSRX extends SubsystemBase {
      * @param percent is a double from -1 to 1
      */
     public void setPercentSpeed(double percent){
-        cimMotor.set(ControlMode.PercentOutput, percent);
+        talonSRX.set(ControlMode.PercentOutput, percent);
     }
 
 }

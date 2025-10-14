@@ -6,36 +6,34 @@ package team.gif.robot.subsystems;
 
 import com.revrobotics.RelativeEncoder;
 import com.revrobotics.spark.ClosedLoopSlot;
-import com.revrobotics.spark.SparkBase;
 import com.revrobotics.spark.SparkClosedLoopController;
 import com.revrobotics.spark.SparkLowLevel;
 import com.revrobotics.spark.SparkMax;
-import com.revrobotics.spark.config.SparkBaseConfig;
 import com.revrobotics.spark.config.SparkMaxConfig;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import team.gif.robot.Constants;
 import team.gif.robot.RobotMap;
 
 public class SparkMAX extends SubsystemBase {
-    private SparkMax neoMotor;
-    private SparkMaxConfig neoMotorConfig;
-    public SparkClosedLoopController sparkPID;
-    public RelativeEncoder neoEncoder;
+    private SparkMax sparkMax;
+    private SparkMaxConfig sparkMaxConfig;
+    private SparkClosedLoopController sparkPID;
+    private RelativeEncoder neoEncoder;
 
     public SparkMAX() {
-        neoMotor = new SparkMax(RobotMap.SPARKMAX_ID, SparkLowLevel.MotorType.kBrushless);
-        neoMotorConfig = new SparkMaxConfig();
-        neoEncoder = neoMotor.getEncoder();
-        sparkPID = neoMotor.getClosedLoopController();
-        neoMotorConfig.idleMode(SparkMaxConfig.IdleMode.kBrake);
+        sparkMax = new SparkMax(RobotMap.SPARKMAX_ID, SparkLowLevel.MotorType.kBrushless);
+        sparkMaxConfig = new SparkMaxConfig();
+        neoEncoder = sparkMax.getEncoder();
+        sparkPID = sparkMax.getClosedLoopController();
+        sparkMaxConfig.idleMode(SparkMaxConfig.IdleMode.kBrake);
         /**
          * Set PID constants for the spark PID control
          */
-        neoMotorConfig.closedLoop.pid(Constants.NEO_MOTOR_kP, Constants.NEO_MOTOR_kI, 0.0);
+        sparkMaxConfig.closedLoop.pid(Constants.SPARK_MOTOR_kP, Constants.SPARK_MOTOR_kI, 0.0);
         /**
          * Configure factory defaults
          */
-        neoMotor.configure(neoMotorConfig, SparkMax.ResetMode.kResetSafeParameters, SparkMax.PersistMode.kPersistParameters);
+        sparkMax.configure(sparkMaxConfig, SparkMax.ResetMode.kResetSafeParameters, SparkMax.PersistMode.kPersistParameters);
 
     }
 
@@ -44,7 +42,7 @@ public class SparkMAX extends SubsystemBase {
      * @param voltage is a double for volts
      */
     public void setVoltage(double voltage) {
-        neoMotor.setVoltage(voltage);
+        sparkMax.setVoltage(voltage);
     }
 
     /**

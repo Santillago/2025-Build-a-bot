@@ -23,7 +23,7 @@ public class SparkMAXSetVoltage extends Command {
          * to the constant NEO_MOTOR_VOLTAGE,
          * stored in the constants file
          */
-        Robot.sparkMAX.setVoltage(Constants.NEO_MOTOR_VOLTAGE);
+        Robot.sparkMAX.setVoltage(Constants.SPARK_MOTOR_VOLTAGE);
     }
 
     // Return true when the command should end, false if it should continue. Runs every ~20ms.
