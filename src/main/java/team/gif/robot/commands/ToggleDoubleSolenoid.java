@@ -3,9 +3,9 @@ package team.gif.robot.commands;
 import edu.wpi.first.wpilibj2.command.Command;
 import team.gif.robot.Robot;
 
-public class ToggleDoubleSolenoidBackward extends Command {
+public class ToggleDoubleSolenoid extends Command {
 
-    public ToggleDoubleSolenoidBackward() {
+    public ToggleDoubleSolenoid() {
         super();
         addRequirements(Robot.pneumatics);
     }
@@ -13,7 +13,7 @@ public class ToggleDoubleSolenoidBackward extends Command {
     // Called when the command is initially scheduled.
     @Override
     public void initialize() {
-        Robot.pneumatics.toggleDoubleSolenoidReverse();
+        Robot.pneumatics.toggle();
     }
 
     // Called every time the scheduler runs (~20ms) while the command is scheduled

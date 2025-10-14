@@ -15,22 +15,15 @@ public class Pneumatics extends SubsystemBase {
         /**
          * Using CTREPCM because we have a PCM.
          */
-        doubleSolenoid = new DoubleSolenoid(PneumaticsModuleType.CTREPCM, 2, 3);
+        doubleSolenoid = new DoubleSolenoid(1, PneumaticsModuleType.CTREPCM, 1 , 2);
         doubleSolenoid.set(DoubleSolenoid.Value.kForward);
     }
 
     /**
-     * Toggles the double solenoid forward
+     * Toggle the double solenoids
      */
-    public void toggleDoubleSolenoidForward(){
+    public void toggle(){
         doubleSolenoid.toggle();
-    }
-
-    /**
-     * Toggles the double solenoid backward
-     */
-    public void toggleDoubleSolenoidReverse(){
-        doubleSolenoid.set(DoubleSolenoid.Value.kReverse);
     }
 
 }
