@@ -6,6 +6,7 @@ package team.gif.robot.subsystems;
 
 import edu.wpi.first.wpilibj.DigitalInput;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
+import team.gif.robot.Robot;
 import team.gif.robot.RobotMap;
 
 public class LimitSwitch extends SubsystemBase {
@@ -16,6 +17,9 @@ public class LimitSwitch extends SubsystemBase {
         limitSwitch = new DigitalInput(RobotMap.LIMIT_SWITCH_ID);
     }
 
+    /**
+     * @return the state of the limit switch as a boolean
+     */
     public boolean getState(){
         return limitSwitch.get();
     }

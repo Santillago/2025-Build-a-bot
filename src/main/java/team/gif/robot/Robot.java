@@ -5,11 +5,14 @@
 package team.gif.robot;
 
 import edu.wpi.first.wpilibj.TimedRobot;
+import edu.wpi.first.wpilibj.Timer;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.CommandScheduler;
-import team.gif.lib.logging.EventFileLogger;
-import team.gif.lib.logging.TelemetryFileLogger;
+import team.gif.robot.commands.TalonSRXJoystickControl;
 import team.gif.robot.subsystems.LimitSwitch;
+import team.gif.robot.subsystems.Pneumatics;
+import team.gif.robot.subsystems.SparkMAX;
+import team.gif.robot.subsystems.TalonSRX;
 import team.gif.robot.subsystems.drivers.Pigeon;
 
 /**
@@ -21,7 +24,16 @@ import team.gif.robot.subsystems.drivers.Pigeon;
 public class Robot extends TimedRobot {
   private static Command autonomousCommand;
   private RobotContainer robotContainer;
+  private double last;
+
   public static LimitSwitch limitSwitch;
+
+  public static TalonSRX talonSRX;
+
+  public static SparkMAX sparkMAX;
+
+  public static Pneumatics pneumatics;
+
   public static OI oi;
 
   public static Pigeon pigeon;
@@ -39,7 +51,18 @@ public class Robot extends TimedRobot {
     // Instantiate our RobotContainer.  This will perform all our button bindings, and put our
     // autonomous chooser on the dashboard.
     robotContainer = new RobotContainer();
+
     limitSwitch = new LimitSwitch();
+
+    talonSRX = new TalonSRX();
+
+    talonSRX.setDefaultCommand(new TalonSRXJoystickControl());
+
+    sparkMAX = new SparkMAX();
+
+    pigeon = new Pigeon(RobotMap.PIGEON_ID);
+
+    pneumatics = new Pneumatics();
 
     //These should be at or near the bottom
     oi = new OI();
@@ -61,7 +84,25 @@ public class Robot extends TimedRobot {
     // and running subsystem periodic() methods.  This must be called from the robot's periodic
     // block in order for anything in the Command-based framework to work.
     CommandScheduler.getInstance().run();
-    System.out.println("The state of the limit switch is: " + limitSwitch.getState());
+
+    double time = Timer.getFPGATimestamp();
+
+      /**
+       * If statement to print every second
+       * instead of every cycle.
+       */
+    if(time-last>=1){
+        /**
+         * Prints the limit switch state every second.
+         */
+        System.out.println("The state of the limit switch is: " + limitSwitch.getState());
+        /**
+         * Prints the pigeon heading to the console every second.
+         */
+        System.out.println("Pigeon Heading: " + pigeon.getCompassHeading());
+        last = time;
+    }
+
     ui.update();
 
   }

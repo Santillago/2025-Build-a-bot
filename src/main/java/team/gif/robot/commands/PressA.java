@@ -12,18 +12,24 @@ public class PressA extends Command {
 
     // Called when the command is initially scheduled.
     @Override
-    public void initialize() {
-        System.out.println("Timestamp: " + Timer.getFPGATimestamp());
-    }
+    public void initialize() {}
 
     // Called every time the scheduler runs (~20ms) while the command is scheduled
     @Override
-    public void execute() {}
+    public void execute() {
+        /**
+         * Prints the current timestamp to the console.
+         */
+        System.out.println("Timestamp: " + Timer.getFPGATimestamp());
+    }
 
     // Return true when the command should end, false if it should continue. Runs every ~20ms.
     @Override
     public boolean isFinished() {
-        return false;
+        /**
+         * Must return true to end the command (ontrue)
+         */
+        return true;
     }
 
     // Called when the command ends or is interrupted.

@@ -1,10 +1,13 @@
 package team.gif.robot;
 
-import edu.wpi.first.wpilibj.Timer;
-import edu.wpi.first.wpilibj2.command.PrintCommand;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
-import team.gif.robot.commands.PressA;
+import team.gif.robot.commands.SparkMAXSetVelocity;
+import team.gif.robot.commands.SparkMAXSetVoltage;
+import team.gif.robot.commands.TalonSRXForward;
+import team.gif.robot.commands.TalonSRXReverse;
+import team.gif.robot.commands.ToggleDoubleSolenoidBackward;
+import team.gif.robot.commands.ToggleDoubleSolenoidForward;
 
 public class OI {
     /*
@@ -82,16 +85,20 @@ public class OI {
          * dA.whileTrue(new RepeatCommand(new RapidFire());
          * aStart.onTrue(new InstantCommand(Robot.elevator::zeroEncoder).ignoringDisable(true));
          *
-         * onTrue (fka whenPressed)    Init->Execute repeats until IsFinished = true->End, will not start again at Init if still held down
-         * whileTrue (fka whenHeld)    Init->Execute repeats until IsFinished = true or button released->End, will not start again at Init if still held down
+         * onTrue (fka whenPressed)    Init->Execute repeats until IsFinished = true->End, (so IsFinished should be set to true) will not start again at Init if still held down
+         * whileTrue (fka whenHeld)    Init->Execute repeats until IsFinished = true or button released->End, (so IsFinished should be set to false) will not start again at Init if still held down
          * whileTrue(new RepeatCommand()) (fka whileHeld)   Init->Execute repeats until IsFinished = true or button released->End, will start again at Init if still held down
          *
          * Simple Test:
          *   aX.onTrue(new PrintCommand("aX"));
          */
 
-        dA.onTrue(new PressA()); //own command
-        dA.onTrue(new PrintCommand("Driver Button A is pressed: " + Timer.getFPGATimestamp())); //using a print command
-
+//        dA.onTrue(new PressA()); //own command
+        dA.whileTrue(new SparkMAXSetVelocity());
+        dB.whileTrue(new TalonSRXReverse());
+        dX.whileTrue(new TalonSRXForward());
+        dY.whileTrue(new SparkMAXSetVoltage());
+        dLBump.onTrue(new ToggleDoubleSolenoidForward());
+        dRBump.onTrue(new ToggleDoubleSolenoidBackward());
     }
 }
