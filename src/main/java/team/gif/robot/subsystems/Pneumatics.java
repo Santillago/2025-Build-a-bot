@@ -7,6 +7,7 @@ package team.gif.robot.subsystems;
 import edu.wpi.first.wpilibj.DoubleSolenoid;
 import edu.wpi.first.wpilibj.PneumaticsModuleType;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
+import team.gif.robot.RobotMap;
 
 public class Pneumatics extends SubsystemBase {
     private DoubleSolenoid doubleSolenoid;
@@ -15,7 +16,7 @@ public class Pneumatics extends SubsystemBase {
         /**
          * Using CTREPCM because we have a PCM.
          */
-        doubleSolenoid = new DoubleSolenoid(1, PneumaticsModuleType.CTREPCM, 1 , 2);
+        doubleSolenoid = new DoubleSolenoid(RobotMap.PCM_ID, PneumaticsModuleType.CTREPCM, 1 , 2);
         doubleSolenoid.set(DoubleSolenoid.Value.kForward);
     }
 
