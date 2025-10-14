@@ -6,8 +6,7 @@ import team.gif.robot.commands.SparkMAXSetVelocity;
 import team.gif.robot.commands.SparkMAXSetVoltage;
 import team.gif.robot.commands.TalonSRXForward;
 import team.gif.robot.commands.TalonSRXReverse;
-import team.gif.robot.commands.ToggleDoubleSolenoidBackward;
-import team.gif.robot.commands.ToggleDoubleSolenoidForward;
+import team.gif.robot.commands.ToggleDoubleSolenoid;
 
 public class OI {
     /*
@@ -98,7 +97,6 @@ public class OI {
         dB.whileTrue(new TalonSRXReverse());
         dX.whileTrue(new TalonSRXForward());
         dY.whileTrue(new SparkMAXSetVoltage());
-        dLBump.onTrue(new ToggleDoubleSolenoidForward());
-        dRBump.onTrue(new ToggleDoubleSolenoidBackward());
+        dLBump.onTrue(new ToggleDoubleSolenoid());
     }
 }
