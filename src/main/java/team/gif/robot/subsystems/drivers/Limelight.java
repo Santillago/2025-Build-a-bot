@@ -34,6 +34,7 @@ public class Limelight {
 
     /**
      * Create a new limelight object with default key.
+     * this() calls the non-default constructor
      */
     public Limelight() {
         this("limelight");
@@ -128,22 +129,12 @@ public class Limelight {
     }
 
     /**
-     * Returns the number of targets
+     * Returns the Apriltag count
      *
-     * @return Number of targets
+     * @return tag count as a double
      */
-    public int targetNum(){
-        double[] targets = table.getEntry("tid").getDoubleArray(new double[0]);
-        return targets.length;
-    }
-
-    /**
-     * Returns the ID of the target AprilTag
-     *
-     * @return AprilTag ID
-     */
-    public int getTargetID() {
-        return (int)  (table.getEntry("tid").getDouble(0));
+    public double getNumTargets(){
+        return table.getEntry("botpose").getDoubleArray(new double[6]) [7]; //6-7
     }
 
     /**

@@ -20,14 +20,8 @@ public class UI {
 
     public UI() {
         ShuffleboardTab tab = Shuffleboard.getTab("Build-a-Bot 2025");
-
-        tab.addInteger("Target ID", Robot.limelight::getTargetID);
-        /**
-         * Unsure about this
-         */
-        tab.addInteger("Target Num", Robot.limelight::targetNum);
-
-
+        tab.addDouble("Target ID", () -> Robot.limelight.getCustomValue("tid"));
+        tab.addDouble("Target Num", () -> Robot.limelight.getNumTargets());
     }
 
     /**
