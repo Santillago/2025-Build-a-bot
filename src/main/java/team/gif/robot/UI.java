@@ -7,6 +7,7 @@ import edu.wpi.first.wpilibj.smartdashboard.SendableChooser;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
 import team.gif.robot.commands.autos.DriveForward;
+import team.gif.robot.commands.autos.DriveForwardRunMotorAuto;
 import team.gif.robot.subsystems.LimitSwitch;
 
 public class UI {
@@ -47,7 +48,8 @@ public class UI {
          * Add options for auto chooser
          */
         autoChooser.setDefaultOption("None", null);
-        autoChooser.addOption("3s - Move Forward", new DriveForward());
+        autoChooser.addOption("Move Forward", new DriveForward());
+        autoChooser.addOption("Move Forward/Run Motor", new DriveForwardRunMotorAuto());
         SmartDashboard.putData("Auto Chooser", autoChooser);
     }
 

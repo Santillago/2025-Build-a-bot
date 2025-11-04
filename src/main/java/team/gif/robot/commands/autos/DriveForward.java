@@ -24,7 +24,7 @@ public class DriveForward extends Command {
          * Runs the drive at Constants.DRIVE_FORWARD_AUTO_SPEED and adds a tick every
          * scheduler cycle
          */
-        Robot.differentialDrive.arcadeDrive(Constants.DRIVE_FORWARD_AUTO_SPEED,0);
+        Robot.differentialDrive.arcadeDrive(Constants.DRIVE_FORWARD_AUTO_SPEED_PERC,0);
         tick++;
     }
 
@@ -33,9 +33,9 @@ public class DriveForward extends Command {
     public boolean isFinished() {
         /**
          * 50 is the number of ticks per second, multiplied by
-         * the number of seconds stored in Constants.DRIVE_FOWARD_AUTO_SECONDS
+         * the number of seconds stored in Constants.DRIVE_FORWARD_AUTO_SECONDS
          */
-        return tick >= 50 * Constants.DRIVE_FORWARD_AUTO_SECONDS;
+        return tick >= Constants.DRIVE_FORWARD_AUTO_SECONDS;
     }
 
     // Called when the command ends or is interrupted.

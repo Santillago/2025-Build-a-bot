@@ -22,6 +22,8 @@ public final class Constants {
     public static final double SPARK_MOTOR_RPM = 60;
     public static final double SPARK_MOTOR_kP = 0.00085;
     public static final double SPARK_MOTOR_kI = 0.00000005;
-    public static final double DRIVE_FORWARD_AUTO_SECONDS = 3;
-    public static final double DRIVE_FORWARD_AUTO_SPEED = 0.1;
+    public static final double DRIVE_FORWARD_AUTO_SECONDS = (3) * 50;
+    public static final double DRIVE_FORWARD_AUTO_SPEED_PERC = 0.1;
+    public static final double AUTO_TALON_MOTOR_SECONDS = (1) * 50;
+    public static final double AUTO_TALON_MOTOR_SPEED_PERC = 0.1;
 }
