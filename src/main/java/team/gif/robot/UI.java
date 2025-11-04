@@ -3,7 +3,10 @@ package team.gif.robot;
 import edu.wpi.first.wpilibj.shuffleboard.BuiltInWidgets;
 import edu.wpi.first.wpilibj.shuffleboard.Shuffleboard;
 import edu.wpi.first.wpilibj.shuffleboard.ShuffleboardTab;
+import edu.wpi.first.wpilibj.smartdashboard.SendableChooser;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
+import edu.wpi.first.wpilibj2.command.Command;
+import team.gif.robot.commands.autos.DriveForward;
 import team.gif.robot.subsystems.LimitSwitch;
 
 public class UI {
@@ -16,6 +19,8 @@ public class UI {
      *  After dashboard loads for the first time, manually move items from network table onto respective dashboard tab
      *  and save file as "YYYY elastic-layout.json"
      */
+
+    public final SendableChooser<Command> autoChooser = new SendableChooser<>();
 
     public UI() {
         /**
@@ -38,7 +43,12 @@ public class UI {
          * Display NEO RPM for debugging (should be 60)
          */
         tab.addDouble("NEO RPM", Robot.sparkMAX::getRPM);
-
+        /**
+         * Add options for auto chooser
+         */
+        autoChooser.setDefaultOption("None", null);
+        autoChooser.addOption("3s - Move Forward", new DriveForward());
+        SmartDashboard.putData("Auto Chooser", autoChooser);
     }
 
     /**

@@ -8,7 +8,9 @@ import edu.wpi.first.wpilibj.TimedRobot;
 import edu.wpi.first.wpilibj.Timer;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.CommandScheduler;
+import team.gif.robot.commands.ArcadeDrive;
 import team.gif.robot.commands.TalonSRXJoystickControl;
+import team.gif.robot.subsystems.DiffDrive;
 import team.gif.robot.subsystems.LimitSwitch;
 import team.gif.robot.subsystems.Pneumatics;
 import team.gif.robot.subsystems.SparkMAX;
@@ -33,6 +35,8 @@ public class Robot extends TimedRobot {
   public static SparkMAX sparkMAX;
 
   public static Pneumatics pneumatics;
+
+  public static DiffDrive differentialDrive;
 
   public static OI oi;
 
@@ -63,6 +67,9 @@ public class Robot extends TimedRobot {
     pigeon = new Pigeon(RobotMap.PIGEON_ID);
 
     pneumatics = new Pneumatics();
+
+    differentialDrive = new DiffDrive();
+    differentialDrive.setDefaultCommand(new ArcadeDrive());
 
     //These should be at or near the bottom
     oi = new OI();
@@ -116,7 +123,23 @@ public class Robot extends TimedRobot {
 
   /** This autonomous runs the autonomous command selected by your {@link RobotContainer} class. */
   @Override
-  public void autonomousInit() {}
+  public void autonomousInit() {
+      /**
+       * Retrieves the auto command to be run
+       */
+      autonomousCommand = ui.autoChooser.getSelected();
+
+      /**
+       * Checks if there is an autonomousCommand given before scheduling
+       */
+      if(autonomousCommand != null){
+          System.out.println("Auto Initialized: " + autonomousCommand.getName());
+          autonomousCommand.schedule();
+      }
+      else{
+          System.out.println("No Auto Selected");
+      }
+  }
 
   /** This function is called periodically during autonomous. */
   @Override
