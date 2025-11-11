@@ -22,8 +22,21 @@ public final class Constants {
     public static final double SPARK_MOTOR_RPM = 60;
     public static final double SPARK_MOTOR_kP = 0.00085;
     public static final double SPARK_MOTOR_kI = 0.00000005;
-    public static final double DRIVE_FORWARD_AUTO_SECONDS = (3) * 50;
-    public static final double DRIVE_FORWARD_AUTO_SPEED_PERC = 0.1;
-    public static final double AUTO_TALON_MOTOR_SECONDS = (1) * 50;
-    public static final double AUTO_TALON_MOTOR_SPEED_PERC = 0.1;
+
+    public static final class Autos{
+        public static final double DRIVE_FORWARD_AUTO_SECONDS = (3) * 50;
+        public static final double DRIVE_FORWARD_AUTO_SPEED_PERC = 0.1;
+        public static final double AUTO_TALON_MOTOR_SECONDS = (1) * 50;
+        public static final double AUTO_TALON_MOTOR_SPEED_PERC = 0.1;
+        public static final double AUTO_TARGET_METERS = 1.0;
+        public static final double AUTO_DRIVE_METER_PERC = 0.1;
+    }
+
+    public static final class Drive{
+        /**
+         * 5-inch diameter
+         */
+        public static final double SRX_ENCODER_METERS_PER_TICK = (Math.PI*0.127) / 4096;
+        public static final double SRX_ENCODER_METERS_IN_TICKS = 1/((Math.PI*0.127) % 4096);
+    }
 }

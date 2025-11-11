@@ -20,14 +20,14 @@ public class MoveMotor extends Command {
     // Called every time the scheduler runs (~20ms) while the command is scheduled
     @Override
     public void execute() {
-        Robot.talonSRX.setPercentSpeed(Constants.AUTO_TALON_MOTOR_SPEED_PERC);
+        Robot.talonSRX.setPercentSpeed(Constants.Autos.AUTO_TALON_MOTOR_SPEED_PERC);
         tick++;
     }
 
     // Return true when the command should end, false if it should continue. Runs every ~20ms.
     @Override
     public boolean isFinished() {
-        return tick >= Constants.AUTO_TALON_MOTOR_SECONDS;
+        return tick >= Constants.Autos.AUTO_TALON_MOTOR_SECONDS;
     }
 
     // Called when the command ends or is interrupted.

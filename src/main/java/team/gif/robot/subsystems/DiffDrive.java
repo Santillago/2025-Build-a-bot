@@ -4,10 +4,12 @@
 
 package team.gif.robot.subsystems;
 
+import com.ctre.phoenix.motorcontrol.FeedbackDevice;
 import com.ctre.phoenix.motorcontrol.NeutralMode;
 import com.ctre.phoenix.motorcontrol.can.WPI_TalonSRX;
 import edu.wpi.first.wpilibj.drive.DifferentialDrive;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
+import team.gif.robot.Constants;
 import team.gif.robot.RobotMap;
 
 public class DiffDrive extends SubsystemBase {
@@ -28,7 +30,12 @@ public class DiffDrive extends SubsystemBase {
         rlMotor = new WPI_TalonSRX(RobotMap.RL_TALON);
         rrMotor = new WPI_TalonSRX(RobotMap.RR_TALON);
 
-        differentialDrive = new DifferentialDrive(flMotor, frMotor);
+        /**
+         * Set-up encoder
+         * I'm assuming we're using the SRX Mag Encoder
+         */
+        flMotor.configSelectedFeedbackSensor(FeedbackDevice.CTRE_MagEncoder_Relative);
+        frMotor.configSelectedFeedbackSensor(FeedbackDevice.CTRE_MagEncoder_Relative);
 
         /**
          * Leave configs as factory defaults
@@ -67,10 +74,13 @@ public class DiffDrive extends SubsystemBase {
      */
     public void arcadeDrive(double speed, double rotationRate){
         differentialDrive.arcadeDrive(speed, rotationRate, false);
-
     }
 
+    public double driveMeters2Ticks(double targetMeters){
+        return Constants.Drive.SRX_ENCODER_METERS_IN_TICKS * targetMeters;
+    }
 
-
-
+    public boolean atTarget(double target){
+        return flMotor.getSelectedSensorPosition() >= target && frMotor.getSelectedSensorPosition() >= target;
+    }
 }
