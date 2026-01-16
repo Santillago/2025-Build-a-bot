@@ -12,10 +12,10 @@ import team.gif.robot.RobotMap;
 
 public class DiffDrive extends SubsystemBase {
 
-    private WPI_TalonSRX flMotor;
-    private WPI_TalonSRX frMotor;
-    private WPI_TalonSRX rlMotor;
-    private WPI_TalonSRX rrMotor;
+    private WPI_TalonSRX leftMotor;
+    private WPI_TalonSRX rightMotor;
+//    private WPI_TalonSRX rlMotor;
+//    private WPI_TalonSRX rrMotor;
     private DifferentialDrive differentialDrive;
 
     public DiffDrive() {
@@ -23,37 +23,37 @@ public class DiffDrive extends SubsystemBase {
         /**
          * Create motor objects in constructor
          */
-        flMotor = new WPI_TalonSRX(RobotMap.FL_TALON);
-        frMotor = new WPI_TalonSRX(RobotMap.FR_TALON);
-        rlMotor = new WPI_TalonSRX(RobotMap.RL_TALON);
-        rrMotor = new WPI_TalonSRX(RobotMap.RR_TALON);
+        leftMotor = new WPI_TalonSRX(RobotMap.LEFT_TALON);
+        rightMotor = new WPI_TalonSRX(RobotMap.RIGHT_TALON);
+//        rlMotor = new WPI_TalonSRX(RobotMap.RL_TALON);
+//        rrMotor = new WPI_TalonSRX(RobotMap.RR_TALON);
 
-        differentialDrive = new DifferentialDrive(flMotor, frMotor);
+        differentialDrive = new DifferentialDrive(leftMotor, rightMotor);
 
         /**
          * Leave configs as factory defaults
          */
-        flMotor.configFactoryDefault();
-        frMotor.configFactoryDefault();
-        rlMotor.configFactoryDefault();
-        rrMotor.configFactoryDefault();
+        leftMotor.configFactoryDefault();
+        rightMotor.configFactoryDefault();
+//        rlMotor.configFactoryDefault();
+//        rrMotor.configFactoryDefault();
 
         /**
          * Set the motor's idle mode to brake
          * because I don't think it's a good idea
          * to have them in Coast
          */
-        flMotor.setNeutralMode(NeutralMode.Brake);
-        frMotor.setNeutralMode(NeutralMode.Brake);
-        rlMotor.setNeutralMode(NeutralMode.Brake);
-        rrMotor.setNeutralMode(NeutralMode.Brake);
+        leftMotor.setNeutralMode(NeutralMode.Brake);
+        rightMotor.setNeutralMode(NeutralMode.Brake);
+//        rlMotor.setNeutralMode(NeutralMode.Brake);
+//        rrMotor.setNeutralMode(NeutralMode.Brake);
 
         /**
          * Rear motors will have the same output as the
          * motor in front of it.
          */
-        rlMotor.follow(flMotor);
-        rrMotor.follow(frMotor);
+//        rlMotor.follow(flMotor);
+//        rrMotor.follow(frMotor);
 
     }
 
