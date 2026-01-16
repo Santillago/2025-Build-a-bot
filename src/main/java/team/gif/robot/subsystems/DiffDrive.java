@@ -23,43 +23,45 @@ public class DiffDrive extends SubsystemBase {
         /**
          * Create motor objects in constructor
          */
-//        flMotor = new WPI_TalonSRX(RobotMap.FL_TALON);
-//        frMotor = new WPI_TalonSRX(RobotMap.FR_TALON);
-//        rlMotor = new WPI_TalonSRX(RobotMap.RL_TALON);
-//        rrMotor = new WPI_TalonSRX(RobotMap.RR_TALON);
+        flMotor = new WPI_TalonSRX(RobotMap.FL_TALON);
+        frMotor = new WPI_TalonSRX(RobotMap.FR_TALON);
+        rlMotor = new WPI_TalonSRX(RobotMap.RL_TALON);
+        rrMotor = new WPI_TalonSRX(RobotMap.RR_TALON);
 
-//        differentialDrive = new DifferentialDrive(flMotor, frMotor);
+        differentialDrive = new DifferentialDrive(flMotor, frMotor);
 
         /**
          * Leave configs as factory defaults
          */
-//        flMotor.configFactoryDefault();
-//        frMotor.configFactoryDefault();
-//        rlMotor.configFactoryDefault();
-//        rrMotor.configFactoryDefault();
+        flMotor.configFactoryDefault();
+        frMotor.configFactoryDefault();
+        rlMotor.configFactoryDefault();
+        rrMotor.configFactoryDefault();
 
         /**
          * Set the motor's idle mode to brake
          * because I don't think it's a good idea
          * to have them in Coast
          */
-//        flMotor.setNeutralMode(NeutralMode.Brake);
-//        frMotor.setNeutralMode(NeutralMode.Brake);
-//        rlMotor.setNeutralMode(NeutralMode.Brake);
-//        rrMotor.setNeutralMode(NeutralMode.Brake);
+        flMotor.setNeutralMode(NeutralMode.Brake);
+        frMotor.setNeutralMode(NeutralMode.Brake);
+        rlMotor.setNeutralMode(NeutralMode.Brake);
+        rrMotor.setNeutralMode(NeutralMode.Brake);
 
         /**
          * Rear motors will have the same output as the
          * motor in front of it.
          */
-//        rlMotor.follow(flMotor);
-//        rrMotor.follow(frMotor);
+        rlMotor.follow(flMotor);
+        rrMotor.follow(frMotor);
 
     }
 
-//    public void tankDrive(double leftSpeed, double rightSpeed) {
-//        differentialDrive.tankDrive(leftSpeed, rightSpeed);
-//    }
+    public void tankDrive(double leftSpeed, double rightSpeed) {
+        differentialDrive.tankDrive(leftSpeed, rightSpeed);
+    }
+
+    public void arcadeDrive(double turn, double speed){differentialDrive.arcadeDrive(turn, speed);}
 
 
 

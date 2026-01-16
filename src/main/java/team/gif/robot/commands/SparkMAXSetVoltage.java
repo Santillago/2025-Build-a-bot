@@ -3,7 +3,7 @@ package team.gif.robot.commands;
 import edu.wpi.first.wpilibj2.command.Command;
 import team.gif.robot.Constants;
 import team.gif.robot.Robot;
-
+/**
 public class SparkMAXSetVoltage extends Command {
 
     public SparkMAXSetVoltage() {
@@ -23,6 +23,7 @@ public class SparkMAXSetVoltage extends Command {
          * to the constant NEO_MOTOR_VOLTAGE,
          * stored in the constants file
          */
+/**
         Robot.sparkMAX.setVoltage(Constants.SPARK_MOTOR_VOLTAGE);
     }
 
@@ -38,3 +39,4 @@ public class SparkMAXSetVoltage extends Command {
         Robot.sparkMAX.setVoltage(0);
     }
 }
+**/

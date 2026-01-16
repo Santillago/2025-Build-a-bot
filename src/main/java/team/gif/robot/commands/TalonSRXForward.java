@@ -3,7 +3,7 @@ package team.gif.robot.commands;
 import edu.wpi.first.wpilibj2.command.Command;
 import team.gif.robot.Constants;
 import team.gif.robot.Robot;
-
+/**
 public class TalonSRXForward extends Command {
 
     public TalonSRXForward() {
@@ -23,6 +23,7 @@ public class TalonSRXForward extends Command {
          * is cut in half.
          * If not, the CIM motor runs as usual.
          */
+/**
         if(Robot.limitSwitch.getState()){
             Robot.talonSRX.setPercentSpeed(Constants.TALON_MOTOR_SPEED_PERC /2);
         }
@@ -43,3 +44,4 @@ public class TalonSRXForward extends Command {
         Robot.talonSRX.setPercentSpeed(0);
     }
 }
+ **/

@@ -4,7 +4,7 @@ import edu.wpi.first.wpilibj2.command.Command;
 import team.gif.robot.Constants;
 import team.gif.robot.OI;
 import team.gif.robot.Robot;
-
+/**
 public class TalonSRXJoystickControl extends Command {
 
     public TalonSRXJoystickControl() {
@@ -24,11 +24,12 @@ public class TalonSRXJoystickControl extends Command {
          * the left joystick.
          * Inverted because back is positive
          */
-        double percent = -Robot.oi.driver.getLeftY();
+//        double percent = -Robot.oi.driver.getLeftY();
         /**
          * Sets the percent speed of the cim motor using
          * the value of the percent variable
          */
+        /**
         Robot.talonSRX.setPercentSpeed(percent);
     }
 
@@ -44,3 +45,4 @@ public class TalonSRXJoystickControl extends Command {
         Robot.talonSRX.setPercentSpeed(0);
     }
 }
+**/

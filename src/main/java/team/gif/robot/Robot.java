@@ -8,7 +8,9 @@ import edu.wpi.first.wpilibj.TimedRobot;
 import edu.wpi.first.wpilibj.Timer;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.CommandScheduler;
-import team.gif.robot.commands.TalonSRXJoystickControl;
+//import team.gif.robot.commands.TalonSRXJoystickControl;
+import team.gif.robot.commands.ArcadeDrive;
+import team.gif.robot.subsystems.DiffDrive;
 import team.gif.robot.subsystems.LimitSwitch;
 import team.gif.robot.subsystems.Pneumatics;
 import team.gif.robot.subsystems.SparkMAX;
@@ -26,19 +28,21 @@ public class Robot extends TimedRobot {
   private RobotContainer robotContainer;
   private double last;
 
-  public static LimitSwitch limitSwitch;
+//  public static LimitSwitch limitSwitch;
 
-  public static TalonSRX talonSRX;
+//  public static TalonSRX talonSRX;
 
-  public static SparkMAX sparkMAX;
+//  public static SparkMAX sparkMAX;
 
-  public static Pneumatics pneumatics;
+//  public static Pneumatics pneumatics;
 
   public static OI oi;
 
-  public static Pigeon pigeon;
+//  public static Pigeon pigeon;
 
   public static UI ui;
+
+  public static DiffDrive drive;
 
   public static final boolean enableSwerveDebug = false;
 
@@ -52,17 +56,20 @@ public class Robot extends TimedRobot {
     // autonomous chooser on the dashboard.
     robotContainer = new RobotContainer();
 
-    limitSwitch = new LimitSwitch();
+    drive = new DiffDrive();
+    drive.setDefaultCommand(new ArcadeDrive());
 
-    talonSRX = new TalonSRX();
+//    limitSwitch = new LimitSwitch();
 
-    talonSRX.setDefaultCommand(new TalonSRXJoystickControl());
+//    talonSRX = new TalonSRX();
 
-    sparkMAX = new SparkMAX();
+//    talonSRX.setDefaultCommand(new TalonSRXJoystickControl());
 
-    pigeon = new Pigeon(RobotMap.PIGEON_ID);
+//    sparkMAX = new SparkMAX();
 
-    pneumatics = new Pneumatics();
+//    pigeon = new Pigeon(RobotMap.PIGEON_ID);
+
+//    pneumatics = new Pneumatics();
 
     //These should be at or near the bottom
     oi = new OI();
@@ -85,27 +92,27 @@ public class Robot extends TimedRobot {
     // block in order for anything in the Command-based framework to work.
     CommandScheduler.getInstance().run();
 
-    double time = Timer.getFPGATimestamp();
+//    double time = Timer.getFPGATimestamp();
 
       /**
        * If statement to print every second
        * instead of every cycle.
        */
-    if(time-last>=1){
+//    if(time-last>=1){
         /**
          * Prints the limit switch state every second.
          */
-        System.out.println("The state of the limit switch is: " + limitSwitch.getState());
+//        System.out.println("The state of the limit switch is: " + limitSwitch.getState());
         /**
          * Prints the pigeon heading to the console every second.
          */
-        System.out.println("Pigeon Heading: " + pigeon.getCompassHeading());
-        last = time;
+//        System.out.println("Pigeon Heading: " + pigeon.getCompassHeading());
+//        last = time;
     }
 
-    ui.update();
+//    ui.update();
 
-  }
+//  }
 
   /** This function is called once each time the robot enters Disabled mode. */
   @Override

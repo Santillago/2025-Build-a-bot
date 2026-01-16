@@ -27,17 +27,17 @@ public class UI {
          * Displays the return value of the method getState() in the limitSwitch file
          * Displays as a BooleanBox in Shuffleboard.
          */
-        tab
-                .addBoolean("Limit Switch", () -> Robot.limitSwitch.getState())
-                .withWidget(BuiltInWidgets.kBooleanBox);
+//        tab
+//                .addBoolean("Limit Switch", () -> Robot.limitSwitch.getState())
+//                .withWidget(BuiltInWidgets.kBooleanBox);
         /**
          * Displays the pigeon heading in the Shuffleboard using the existing addToShuffleboard method
          */
-        Robot.pigeon.addToShuffleboard("Build-a-Bot 2025", "Heading");
+//        Robot.pigeon.addToShuffleboard("Build-a-Bot 2025", "Heading");
         /**
          * Display NEO RPM for debugging (should be 60)
          */
-        tab.addDouble("NEO RPM", Robot.sparkMAX::getRPM);
+//        tab.addDouble("NEO RPM", Robot.sparkMAX::getRPM);
 
     }
 
