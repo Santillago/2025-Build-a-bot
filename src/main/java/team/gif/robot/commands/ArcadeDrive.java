@@ -23,7 +23,7 @@ public class ArcadeDrive extends Command {
         speed = Robot.oi.driver.getLeftY();
         turn = Robot.oi.driver.getRightX();
 
-        Robot.drive.arcadeDrive(turn, speed);
+        Robot.drive.arcadeDrive(-speed, -turn);
     }
 
     // Return true when the command should end, false if it should continue. Runs every ~20ms.

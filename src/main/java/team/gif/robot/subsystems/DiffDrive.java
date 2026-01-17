@@ -61,7 +61,7 @@ public class DiffDrive extends SubsystemBase {
         differentialDrive.tankDrive(leftSpeed, rightSpeed);
     }
 
-    public void arcadeDrive(double turn, double speed){differentialDrive.arcadeDrive(turn, speed);}
+    public void arcadeDrive(double speed, double turn){differentialDrive.arcadeDrive(speed, turn);}
 
 
 
