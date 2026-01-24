@@ -17,8 +17,8 @@ public final class Constants {
      * For the real robot, constants should include what subsystem they're for.
      * Include units as well (Percent, Voltage, RPM, etc)
      */
-    public static final double TALON_MOTOR_SPEED_PERC = 0.2;
-    public static final double SPARK_MOTOR_VOLTAGE = 2.5;
+//    public static final double TALON_MOTOR_SPEED_PERC = 0.2;
+//    public static final double SPARK_MOTOR_VOLTAGE = 2.5;
     public static final double SPARK_MOTOR_RPM = 60;
     public static final double SPARK_MOTOR_kP = 0.00085;
     public static final double SPARK_MOTOR_kI = 0.00000005;

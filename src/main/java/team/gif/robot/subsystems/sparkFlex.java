@@ -22,7 +22,7 @@ public class sparkFlex extends SubsystemBase {
     private RelativeEncoder neoEncoder;
 
     public sparkFlex() {
-        sparkFlex = new SparkFlex(RobotMap.SPARKMAX_ID, SparkLowLevel.MotorType.kBrushless);
+        sparkFlex = new SparkFlex(RobotMap.SPARKFLEX_ID, SparkLowLevel.MotorType.kBrushless);
         sparkFlexConfig = new SparkFlexConfig();
         neoEncoder = sparkFlex.getEncoder();
         sparkPID = sparkFlex.getClosedLoopController();

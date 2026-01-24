@@ -9,7 +9,7 @@ public class TalonSRXJoystickControl extends Command {
 
     public TalonSRXJoystickControl() {
         super();
-        addRequirements(Robot.talonSRX);
+      //  addRequirements(Robot.talonSRX);
     }
 
     // Called when the command is initially scheduled.
@@ -29,7 +29,7 @@ public class TalonSRXJoystickControl extends Command {
          * Sets the percent speed of the cim motor using
          * the value of the percent variable
          */
-        Robot.talonSRX.setPercentSpeed(percent);
+        //Robot.talonSRX.setPercentSpeed(percent);
     }
 
     // Return true when the command should end, false if it should continue. Runs every ~20ms.
@@ -41,6 +41,6 @@ public class TalonSRXJoystickControl extends Command {
     // Called when the command ends or is interrupted.
     @Override
     public void end(boolean interrupted) {
-        Robot.talonSRX.setPercentSpeed(0);
+        //Robot.talonSRX.setPercentSpeed(0);
     }
 }

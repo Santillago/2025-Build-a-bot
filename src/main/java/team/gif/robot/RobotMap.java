@@ -8,7 +8,7 @@ public abstract class RobotMap {
     public static final int LIMIT_SWITCH_ID = 9;
     public static final int PIGEON_ID = 9;
     public static final int TALON_ID = 5;
-    public static final int SPARKMAX_ID = 45;
+    public static final int SPARKFLEX_ID = 45;
     public static final int PCM_ID = 1;
 //    public static final int FL_TALON = 0;
 //    public static final int FR_TALON = 1;

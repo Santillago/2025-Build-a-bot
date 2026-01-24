@@ -7,13 +7,13 @@ public class ToggleDoubleSolenoid extends Command {
 
     public ToggleDoubleSolenoid() {
         super();
-        addRequirements(Robot.pneumatics);
+        //addRequirements(Robot.pneumatics);
     }
 
     // Called when the command is initially scheduled.
     @Override
     public void initialize() {
-        Robot.pneumatics.toggle();
+        //Robot.pneumatics.toggle();
     }
 
     // Called every time the scheduler runs (~20ms) while the command is scheduled

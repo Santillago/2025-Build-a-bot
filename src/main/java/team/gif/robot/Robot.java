@@ -28,17 +28,17 @@ public class Robot extends TimedRobot {
   private RobotContainer robotContainer;
   private double last;
 
-  public static LimitSwitch limitSwitch;
-
-  public static TalonSRX talonSRX;
+//  public static LimitSwitch limitSwitch;
+//
+//  public static TalonSRX talonSRX;
 
   public static sparkFlex sparkFlex;
 
-  public static Pneumatics pneumatics;
+//  public static Pneumatics pneumatics;
 
   public static OI oi;
 
-  public static Pigeon pigeon;
+  //public static Pigeon pigeon;
 
   public static UI ui;
 
@@ -54,17 +54,17 @@ public class Robot extends TimedRobot {
     // autonomous chooser on the dashboard.
     robotContainer = new RobotContainer();
 
-    limitSwitch = new LimitSwitch();
+   // limitSwitch = new LimitSwitch();
 
-    talonSRX = new TalonSRX();
+    //talonSRX = new TalonSRX();
 
-    talonSRX.setDefaultCommand(new TalonSRXJoystickControl());
+    //talonSRX.setDefaultCommand(new TalonSRXJoystickControl());
 
     sparkFlex = new sparkFlex();
 
-    pigeon = new Pigeon(RobotMap.PIGEON_ID);
+    //pigeon = new Pigeon(RobotMap.PIGEON_ID);
 
-    pneumatics = new Pneumatics();
+    //pneumatics = new Pneumatics();
 
     //These should be at or near the bottom
     oi = new OI();
@@ -93,17 +93,17 @@ public class Robot extends TimedRobot {
        * If statement to print every second
        * instead of every cycle.
        */
-    if(time-last>=1){
-        /**
-         * Prints the limit switch state every second.
-         */
-        System.out.println("The state of the limit switch is: " + limitSwitch.getState());
-        /**
-         * Prints the pigeon heading to the console every second.
-         */
-        System.out.println("Pigeon Heading: " + pigeon.getCompassHeading());
-        last = time;
-    }
+//    if(time-last>=1){
+//        /**
+//         * Prints the limit switch state every second.
+//         */
+//        System.out.println("The state of the limit switch is: " + limitSwitch.getState());
+//        /**
+//         * Prints the pigeon heading to the console every second.
+//         */
+//        System.out.println("Pigeon Heading: " + pigeon.getCompassHeading());
+//        last = time;
+   // }
 
     ui.update();
 

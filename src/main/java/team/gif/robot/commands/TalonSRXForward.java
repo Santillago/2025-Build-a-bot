@@ -8,7 +8,7 @@ public class TalonSRXForward extends Command {
 
     public TalonSRXForward() {
         super();
-        addRequirements(Robot.talonSRX);
+        //addRequirements(Robot.talonSRX);
     }
 
     // Called when the command is initially scheduled.
@@ -23,11 +23,11 @@ public class TalonSRXForward extends Command {
          * is cut in half.
          * If not, the CIM motor runs as usual.
          */
-        if(Robot.limitSwitch.getState()){
-            Robot.talonSRX.setPercentSpeed(Constants.TALON_MOTOR_SPEED_PERC /2);
-        }
-        else
-            Robot.talonSRX.setPercentSpeed(Constants.TALON_MOTOR_SPEED_PERC);
+//        if(Robot.limitSwitch.getState()){
+//            Robot.talonSRX.setPercentSpeed(Constants.TALON_MOTOR_SPEED_PERC /2);
+//        }
+//        else
+//            Robot.talonSRX.setPercentSpeed(Constants.TALON_MOTOR_SPEED_PERC);
 
     }
 
@@ -40,6 +40,6 @@ public class TalonSRXForward extends Command {
     // Called when the command ends or is interrupted.
     @Override
     public void end(boolean interrupted) {
-        Robot.talonSRX.setPercentSpeed(0);
+        //Robot.talonSRX.setPercentSpeed(0);
     }
 }
