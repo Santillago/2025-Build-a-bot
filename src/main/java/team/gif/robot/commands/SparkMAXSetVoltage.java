@@ -8,7 +8,7 @@ public class SparkMAXSetVoltage extends Command {
 
     public SparkMAXSetVoltage() {
         super();
-        addRequirements(Robot.sparkMAX);
+        addRequirements(Robot.sparkFlex);
     }
 
     // Called when the command is initially scheduled.
@@ -23,7 +23,7 @@ public class SparkMAXSetVoltage extends Command {
          * to the constant NEO_MOTOR_VOLTAGE,
          * stored in the constants file
          */
-        Robot.sparkMAX.setVoltage(Constants.SPARK_MOTOR_VOLTAGE);
+        Robot.sparkFlex.setVoltage(Constants.SPARK_MOTOR_VOLTAGE);
     }
 
     // Return true when the command should end, false if it should continue. Runs every ~20ms.
@@ -35,6 +35,6 @@ public class SparkMAXSetVoltage extends Command {
     // Called when the command ends or is interrupted.
     @Override
     public void end(boolean interrupted) {
-        Robot.sparkMAX.setVoltage(0);
+        Robot.sparkFlex.setVoltage(0);
     }
 }

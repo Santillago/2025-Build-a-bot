@@ -8,7 +8,7 @@ public class SparkMAXSetVelocity extends Command {
 
     public SparkMAXSetVelocity() {
         super();
-        addRequirements(Robot.sparkMAX);
+        //addRequirements(Robot.sparkFlex);
     }
 
     // Called when the command is initially scheduled.
@@ -18,7 +18,7 @@ public class SparkMAXSetVelocity extends Command {
     // Called every time the scheduler runs (~20ms) while the command is scheduled
     @Override
     public void execute() {
-        Robot.sparkMAX.setRPM(Constants.SPARK_MOTOR_RPM);
+        Robot.sparkFlex.setRPM(Constants.SPARK_MOTOR_RPM);
     }
 
     // Return true when the command should end, false if it should continue. Runs every ~20ms.
@@ -30,6 +30,6 @@ public class SparkMAXSetVelocity extends Command {
     // Called when the command ends or is interrupted.
     @Override
     public void end(boolean interrupted) {
-        Robot.sparkMAX.setRPM(0);
+        Robot.sparkFlex.setRPM(0);
     }
 }

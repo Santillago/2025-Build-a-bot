@@ -4,6 +4,8 @@
 
 package team.gif.robot;
 
+import com.revrobotics.spark.SparkFlex;
+import com.revrobotics.spark.SparkLowLevel;
 import edu.wpi.first.wpilibj.TimedRobot;
 import edu.wpi.first.wpilibj.Timer;
 import edu.wpi.first.wpilibj2.command.Command;
@@ -11,9 +13,9 @@ import edu.wpi.first.wpilibj2.command.CommandScheduler;
 import team.gif.robot.commands.TalonSRXJoystickControl;
 import team.gif.robot.subsystems.LimitSwitch;
 import team.gif.robot.subsystems.Pneumatics;
-import team.gif.robot.subsystems.SparkMAX;
 import team.gif.robot.subsystems.TalonSRX;
 import team.gif.robot.subsystems.drivers.Pigeon;
+import team.gif.robot.subsystems.sparkFlex;
 
 /**
  * The VM is configured to automatically run this class, and to call the functions corresponding to
@@ -30,7 +32,7 @@ public class Robot extends TimedRobot {
 
   public static TalonSRX talonSRX;
 
-  public static SparkMAX sparkMAX;
+  public static sparkFlex sparkFlex;
 
   public static Pneumatics pneumatics;
 
@@ -58,7 +60,7 @@ public class Robot extends TimedRobot {
 
     talonSRX.setDefaultCommand(new TalonSRXJoystickControl());
 
-    sparkMAX = new SparkMAX();
+    sparkFlex = new sparkFlex();
 
     pigeon = new Pigeon(RobotMap.PIGEON_ID);
 

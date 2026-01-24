@@ -3,8 +3,6 @@ package team.gif.robot;
 import edu.wpi.first.wpilibj.shuffleboard.BuiltInWidgets;
 import edu.wpi.first.wpilibj.shuffleboard.Shuffleboard;
 import edu.wpi.first.wpilibj.shuffleboard.ShuffleboardTab;
-import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
-import team.gif.robot.subsystems.LimitSwitch;
 
 public class UI {
     /**
@@ -37,7 +35,7 @@ public class UI {
         /**
          * Display NEO RPM for debugging (should be 60)
          */
-        tab.addDouble("NEO RPM", Robot.sparkMAX::getRPM);
+        tab.addDouble("NEO RPM", Robot.sparkFlex::getRPM);
 
     }
 

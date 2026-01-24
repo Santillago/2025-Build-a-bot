@@ -7,33 +7,34 @@ package team.gif.robot.subsystems;
 import com.revrobotics.RelativeEncoder;
 import com.revrobotics.spark.ClosedLoopSlot;
 import com.revrobotics.spark.SparkClosedLoopController;
+import com.revrobotics.spark.SparkFlex;
 import com.revrobotics.spark.SparkLowLevel;
 import com.revrobotics.spark.SparkMax;
-import com.revrobotics.spark.config.SparkMaxConfig;
+import com.revrobotics.spark.config.SparkFlexConfig;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import team.gif.robot.Constants;
 import team.gif.robot.RobotMap;
 
-public class SparkMAX extends SubsystemBase {
-    private SparkMax sparkMax;
-    private SparkMaxConfig sparkMaxConfig;
+public class sparkFlex extends SubsystemBase {
+    private SparkFlex sparkFlex;
+    private SparkFlexConfig sparkFlexConfig;
     private SparkClosedLoopController sparkPID;
     private RelativeEncoder neoEncoder;
 
-    public SparkMAX() {
-        sparkMax = new SparkMax(RobotMap.SPARKMAX_ID, SparkLowLevel.MotorType.kBrushless);
-        sparkMaxConfig = new SparkMaxConfig();
-        neoEncoder = sparkMax.getEncoder();
-        sparkPID = sparkMax.getClosedLoopController();
-        sparkMaxConfig.idleMode(SparkMaxConfig.IdleMode.kBrake);
+    public sparkFlex() {
+        sparkFlex = new SparkFlex(RobotMap.SPARKMAX_ID, SparkLowLevel.MotorType.kBrushless);
+        sparkFlexConfig = new SparkFlexConfig();
+        neoEncoder = sparkFlex.getEncoder();
+        sparkPID = sparkFlex.getClosedLoopController();
+        sparkFlexConfig.idleMode(SparkFlexConfig.IdleMode.kBrake);
         /**
          * Set PID constants for the spark PID control
          */
-        sparkMaxConfig.closedLoop.pid(Constants.SPARK_MOTOR_kP, Constants.SPARK_MOTOR_kI, 0.0);
+        sparkFlexConfig.closedLoop.pid(Constants.SPARK_MOTOR_kP, Constants.SPARK_MOTOR_kI, 0.0);
         /**
          * Configure factory defaults
          */
-        sparkMax.configure(sparkMaxConfig, SparkMax.ResetMode.kResetSafeParameters, SparkMax.PersistMode.kPersistParameters);
+        sparkFlex.configure(sparkFlexConfig, SparkMax.ResetMode.kResetSafeParameters, SparkMax.PersistMode.kPersistParameters);
 
     }
 
@@ -42,7 +43,7 @@ public class SparkMAX extends SubsystemBase {
      * @param voltage is a double for volts
      */
     public void setVoltage(double voltage) {
-        sparkMax.setVoltage(voltage);
+        sparkFlex.setVoltage(voltage);
     }
 
     /**
